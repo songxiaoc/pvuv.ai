@@ -146,7 +146,7 @@ Register a site in the console to get a `site_id`, then embed:
 
 `data-api` is your ingest host (or the first-party reverse proxy, see [`PROJECT_PLAN.md` §12](./PROJECT_PLAN.md)). Optional attributes: `data-spa="true"` (SPA route tracking), `data-exclude="/admin/*"`, `data-sensors="off"` (disable mobile-sensor signals for compliance).
 
-> **Always keep `data-api`** — without it the SDK falls back to the reference ingest host. The snippet the console generates already has the right `src` and `data-api` for your deployment, so copying it is the safest route.
+> **`data-api` is required.** The SDK stays inactive when this attribute is missing or blank. Use the console-generated snippet to get the correct `src` and `data-api` for your deployment.
 
 ## Your first week
 

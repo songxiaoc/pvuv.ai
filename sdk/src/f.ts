@@ -3,10 +3,10 @@
  * (or first-party through workers/proxy).
  * PROJECT_PLAN.md §4, §18.1.
  *
- *   <script defer src="https://js.pvuv.ai/f.js"
+ *   <script defer src="https://analytics.example.com/f.js"
  *           data-site="Ab3xK9pQ"
  *           data-spa="true"              (optional: SPA route tracking)
- *           data-api="https://..."       (optional: self-hosted ingest, §12)
+ *           data-api="https://..."       (required: ingest or first-party proxy, §12)
  *           data-exclude="/admin/*"      (optional: path exclusion globs)
  *           data-sensors="off"           (optional: disable §4.6 signals)
  *           data-adguard="balanced"      (ad protection — wired in M1 step 5)
@@ -36,7 +36,9 @@ import type { XPayload } from '../../shared/flags';
   const siteId = script.getAttribute('data-site');
   if (!siteId) return;
 
-  const api = (script.getAttribute('data-api') || 'https://in.pvuv.ai').replace(/\/+$/, '');
+  const ingestUrl = script.getAttribute('data-api')?.trim();
+  if (!ingestUrl) return;
+  const api = ingestUrl.replace(/\/+$/, '');
   const spa = script.getAttribute('data-spa') === 'true';
   const sensorsOff = script.getAttribute('data-sensors') === 'off';
   const excludeGlobs = (script.getAttribute('data-exclude') || '')

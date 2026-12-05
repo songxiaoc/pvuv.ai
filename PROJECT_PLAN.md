@@ -39,18 +39,19 @@ Split into **exposed** (embedded on measured sites; may end up on blocklists ove
 - Exposed subdomains (`js`, `in`) are isolated from internal (`api`, apex console): if an exposed subdomain hits a blocklist, the dashboard and API are unaffected.
 - The API uses the `api.pvuv.ai` subdomain — no separate registered domain needed (it is not embedded on measured sites, so it won't be blocklisted; the address is a route binding, so moving it to a standalone domain later is a zero-code change).
 - Naming avoids blocklist keywords (stat/track/analytics/collect/event/pixel/count). Script `f.js`, ingest `/in`, verdict `/v` are all neutral.
-- A `data-api` attribute lets owners point the SDK at a self-hosted reverse proxy (see §12).
+- The required `data-api` attribute points to the ingest host or a self-hosted reverse proxy (see §12).
 
 **Embed snippet**
 
 ```html
-<script defer src="https://js.pvuv.ai/f.js"
+<script defer src="https://analytics.example.com/f.js"
         data-site="Ab3xK9pQ"
+        data-api="https://in.example.com"
         data-adguard="balanced"
         data-adclient="ca-pub-xxxxxxxxxxxxxxxx"></script>
 ```
 
-Optional attributes: `data-spa="true"` (listen to pushState routing), `data-api` (custom ingest address), `data-exclude="/admin/*"` (path exclusion), `data-sensors="off"` (disable mobile sensor signals for compliance, see §4.6).
+Optional attributes: `data-spa="true"` (listen to pushState routing), `data-exclude="/admin/*"` (path exclusion), `data-sensors="off"` (disable mobile sensor signals for compliance, see §4.6).
 
 ---
 

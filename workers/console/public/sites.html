@@ -390,10 +390,8 @@ document.getElementById('create').addEventListener('submit', async (e) => {
   if (!r.ok) { document.getElementById('err').textContent = data.error || t('failed'); return; }
   document.getElementById('err').textContent = '';
   // src: f.js as hosted by this console deployment (DEPLOY.md step 8);
-  // data-api: ingest host, assumed in.<apex> per the reference layout —
-  // deployers adjust if theirs differs (the SDK default is in.pvuv.ai).
-  // ingest host comes from deployment config; the sibling-subdomain guess is
-  // only a fallback for older deployments that predate INGEST_HOST
+  // The SDK requires data-api. Use the configured ingest host, with a
+  // sibling-subdomain fallback for deployments that predate INGEST_HOST.
   const ingestHost = ingestHostCfg || 'in.' + location.hostname.replace(/^(www|console)\./, '');
   const attrs = [`data-site="${data.site_id}"`, `data-api="https://${ingestHost}"`];
   if (data.adguard_mode !== 'off') attrs.push(`data-adguard="${data.adguard_mode}"`);
