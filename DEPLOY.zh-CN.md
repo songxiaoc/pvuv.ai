@@ -234,9 +234,8 @@ npm run deploy:console
         data-adclient="ca-pub-xxxxxxxxxxxxxxxx"></script>
 ```
 
-`data-api` 必须指向你的上报域名——SDK 内置默认值是参考域名 `in.pvuv.ai`，所以
-自部署**务必带上 `data-api`**（console 按 `workers/console/wrangler.toml [vars]`
-里的 `INGEST_HOST` 生成，若你的上报域名不同请手动调整）。
+`data-api` 是必填项，必须指向你的上报域名。省略或留空时，SDK 不会启动采集。
+控制台按 `workers/console/wrangler.toml [vars]` 里的 `INGEST_HOST` 生成此值。
 
 4. 打开这个新站点的仪表盘。在第一个事件到达之前，它显示的是**首次接入面板**而不是
    一堆空图表：同一段嵌入代码 + 复制按钮、自检入口，以及一个实时探测。第一个浏览

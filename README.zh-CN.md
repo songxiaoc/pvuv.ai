@@ -145,7 +145,7 @@ npm run setup -- --domain example.com --admin you@example.com
 
 `data-api` 是你的上报域名（或第一方反代，见 [`PROJECT_PLAN.zh-CN.md` §12](./PROJECT_PLAN.zh-CN.md)）。可选属性：`data-spa="true"`（SPA 路由追踪）、`data-exclude="/admin/*"`、`data-sensors="off"`（关闭移动端传感器信号，供合规）。
 
-> **务必保留 `data-api`**——缺了它，SDK 会退回参考部署的上报域名。控制台生成的嵌入代码已经带好适配你部署的 `src` 和 `data-api`，直接复制最稳妥。
+> **`data-api` 是必填项。** 省略或留空时，SDK 不会启动采集。控制台生成的嵌入代码已填入当前部署的 `src` 和 `data-api`。
 
 ## 上手第一周
 

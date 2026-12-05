@@ -254,10 +254,9 @@ npm run deploy:console
         data-adclient="ca-pub-xxxxxxxxxxxxxxxx"></script>
 ```
 
-`data-api` must point at your ingest host — the SDK's built-in default is the
-reference domain `in.pvuv.ai`, so self-hosted deployments should always set
-it (the console generates it from `INGEST_HOST` in
-`workers/console/wrangler.toml [vars]`; adjust it if your ingest host differs).
+`data-api` is required and must point at your ingest host. The SDK stays
+inactive when the attribute is missing or blank. The console generates it
+from `INGEST_HOST` in `workers/console/wrangler.toml [vars]`.
 
 4. Open the new site's dashboard. Until its first event arrives it shows a
    **first-run panel** instead of empty charts: the same snippet with a copy

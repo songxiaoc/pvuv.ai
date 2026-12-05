@@ -39,18 +39,19 @@
 - 暴露子域（`js`、`in`）与内部（`api`、主域后台）分离：暴露子域若进拦截列表，后台与 API 不受影响。
 - API 用 `api.pvuv.ai` 子域即可，不必单独注册域名（不嵌在被统计站点上，不会被拦；地址为路由绑定，未来迁独立域名零代码改动）。
 - 命名避开拦截关键词（stat/track/analytics/collect/event/pixel/count）。脚本 `f.js`、上报 `/in`、判定 `/v` 均中性。
-- 提供 `data-api` 属性，支持指向自建反代地址（见 §12）。
+- `data-api` 为必填项，可指向上报域名或自建反代地址（见 §12）。
 
 **嵌入代码**
 
 ```html
-<script defer src="https://js.pvuv.ai/f.js"
+<script defer src="https://analytics.example.com/f.js"
         data-site="Ab3xK9pQ"
+        data-api="https://in.example.com"
         data-adguard="balanced"
         data-adclient="ca-pub-xxxxxxxxxxxxxxxx"></script>
 ```
 
-可选属性：`data-spa="true"`（监听 pushState 路由）、`data-api`（自定义上报地址）、`data-exclude="/admin/*"`（路径排除）、`data-sensors="off"`（关闭移动端传感器信号，供合规，见 §4.6）。
+可选属性：`data-spa="true"`（监听 pushState 路由）、`data-exclude="/admin/*"`（路径排除）、`data-sensors="off"`（关闭移动端传感器信号，供合规，见 §4.6）。
 
 ---
 
