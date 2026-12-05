@@ -1,0 +1,32 @@
+name: Deploy PVUV production
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pvuv-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.PVUV_CLOUDFLARE_API_TOKEN }}
+      PVUV_DEPLOY_CONFIG: ${{ secrets.PVUV_DEPLOY_CONFIG }}
+      PVUV_HMAC_KEY: ${{ secrets.PVUV_HMAC_KEY }}
+      PVUV_GITHUB_CLIENT_ID: ${{ vars.PVUV_GITHUB_CLIENT_ID }}
+      PVUV_GITHUB_CLIENT_SECRET: ${{ secrets.PVUV_GITHUB_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node scripts/deploy-production.mjs

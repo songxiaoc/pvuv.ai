@@ -11,9 +11,11 @@ import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
+const outfile = process.argv[2] || path.join(here, 'dist/f.js');
+
 await build({
   entryPoints: [path.join(here, 'src/f.ts')],
-  outfile: path.join(here, 'dist/f.js'),
+  outfile,
   bundle: true,
   minify: true,
   format: 'iife',
@@ -21,4 +23,4 @@ await build({
   legalComments: 'none',
 });
 
-console.log('built sdk/dist/f.js');
+console.log('Built the collection SDK');
