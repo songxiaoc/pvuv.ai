@@ -401,8 +401,7 @@ function countryLabel(cc) {
   return cc || '(unknown)';
 }
 
-// source favicon (admin dashboard only): resolve common engines to their domain,
-// use DuckDuckGo's icon service (privacy-respecting), fall back to a link glyph.
+// Map common source names to their canonical domains for display and grouping.
 const SOURCE_DOMAIN = {
   google: 'google.com', bing: 'bing.com', duckduckgo: 'duckduckgo.com', yahoo: 'yahoo.com',
   baidu: 'baidu.com', yandex: 'yandex.com', twitter: 'twitter.com', x: 'x.com',
@@ -410,7 +409,6 @@ const SOURCE_DOMAIN = {
   youtube: 'youtube.com', reddit: 'reddit.com', github: 'github.com', bilibili: 'bilibili.com',
   weibo: 'weibo.com', zhihu: 'zhihu.com', newsletter: '', email: '',
 };
-const GENERIC_ICON = "this.outerHTML='<span class=\\'favi-generic\\'>🔗</span>'";
 // Display-side twin of shared/source.ts canonicalSource(): rows recorded
 // before ingest-time canonicalisation (www.google.com, google.com.hk, t.co …)
 // still read as one platform. Filtering keeps the raw stored key.
@@ -447,11 +445,8 @@ function sourceLabel(src) {
   return SOURCE_NAME[c] || (src.includes('.') ? c : src);
 }
 function sourceIcon(src) {
-  if (!src || src === '(direct)') return '<span class="favi-generic" title="Direct / none">↗</span>';
-  const key = src.toLowerCase();
-  const domain = src.includes('.') ? canonicalSource(src) : SOURCE_DOMAIN[key];
-  if (!domain) return '<span class="favi-generic">🔗</span>';
-  return `<img class="favi" loading="lazy" alt="" src="https://icons.duckduckgo.com/ip3/${encodeURIComponent(domain)}.ico" onerror="${GENERIC_ICON}">`;
+  const glyph = !src || src === '(direct)' ? '↗' : '🔗';
+  return `<span class="favi-generic" aria-hidden="true">${glyph}</span>`;
 }
 const pctf = (x) => (x * 100).toFixed(1) + '%';
 const dur = (ms) => ms == null ? '–' : ms >= 60000 ? `${Math.floor(ms/60000)}m ${Math.round(ms%60000/1000)}s` : `${Math.round(ms/1000)}s`;
